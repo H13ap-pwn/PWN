@@ -384,6 +384,8 @@ thay vì đếm shellcode chiếm bao nhiêu byte thì ta có thể dùng hàm l
 - malloc_hook -> execve onegadget
   + `tip` để căn chỉnh stack thỏa mãn `constrant onegadget` là overwrite `malloc_hook` -> `realloc + offset` và `realloc_hook`-> execve (bởi vì trong `realloc` có nhiều push giúp căn chỉnh stack)
 
+  + Cách xác định offset chọn bừa 1 offset rồi đặt bp tại `one_gadget` -> check constrant tại đó rồi tự căn chỉnh theo số lượng push mà realloc có
+
 - free_hook ->system(/bin/sh)
 
 # Poision null byte  :
