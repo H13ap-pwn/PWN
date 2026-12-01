@@ -60,6 +60,7 @@ thay vì đếm shellcode chiếm bao nhiêu byte thì ta có thể dùng hàm l
 # Stack pivot khai thác save RBP :
 
 - Hàm `leave` chính là : `mov rsp, rbp`(dọn rác là các biến khởi tạo khi mới tạo frame) sau đó `pop rbp` để rsp + 8( mục đích là trỏ vào saved RIP để thực hiện return về ban đầu)
+- Nghĩa là `overwrite rbp` sao cho `rbp + 8 = target` thì sau khi `leave & ret` nó sẽ nhảy về target 
 
 # Stack pivot đổi biến :
 
