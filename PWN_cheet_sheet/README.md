@@ -65,6 +65,8 @@ thay vì đếm shellcode chiếm bao nhiêu byte thì ta có thể dùng hàm l
 # Stack pivot đổi biến :
 
 - Khi trở về hàm cha saved RBP của hàm con sẽ trở lại thành RBP hàm cha
+![](./images/stackpivot.png)
+- Ví dụ cụ thể với bài này để chạy `system` nó yêu cầu các giá trị mảng `v4` phải thoả mãn, cụ thể với mã asm là nó sẽ check giá trị tại `rbp - x` -> Ta chỉ cần overwrite rbp -> `rbp - x` sẽ ko trỏ vào mảng `v4` nữa mà trỏ vào vùng mình đã setup sẵn các giá trị thoả mãn
 
 # So sánh 32bit & 64bit
 
