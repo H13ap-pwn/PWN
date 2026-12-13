@@ -157,7 +157,11 @@ thay vì đếm shellcode chiếm bao nhiêu byte thì ta có thể dùng hàm l
 
 - Overwrite GOT thằng sau format string
 
-- `*` In ra số lượng padding < số lượng byte > đúng bằng con số mà nó đang trỏ tới, ví dụ `%*14$c%15$hn`
+# Các cách dùng padding "%c" trong fmtstr :
+
+- `%<N>c` : In ra N byte padding
+- `%<K>$c` : Truy cập tham số thứ K và in ra 1 byte padding của tham số K
+- `%*<K>$c` : Truy cập tham số thú K và in ra số byte padding bằng tham số K
 
 # Khai thác .Fini_array :
 
