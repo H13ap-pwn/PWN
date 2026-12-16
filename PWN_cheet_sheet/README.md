@@ -142,6 +142,9 @@ thay vì đếm shellcode chiếm bao nhiêu byte thì ta có thể dùng hàm l
 
 - %<n>c = bình thường là in ra 1byte nhưng thêm 1 số n phía trước thì in ra n byte <padding>
 
+- Với 32bit % argument đầu tiên sẽ tính từ stack luôn
+
+- Với 32bit vị trí `arg` muốn ghi bằng `%n` sẽ phải trừ đi 1
 ## -> combo %c và %n kết hợp dạng rút gọn %<n>c%<m>$n : c sẽ tạo padding n byte và %n sẽ in ra n byte theo dạng hex tại % THỨ m
 
 - `[:n]` : Số dương bỏ n byte từ trái sang, số âm bỏ n byte từ phải sang
