@@ -31,6 +31,9 @@ thay vì đếm shellcode chiếm bao nhiêu byte thì ta có thể dùng hàm l
 
 * Hạn chế có NULL byte 
 
+- Dùng `nop` để tạo padding cho shellcode
+
+- Nếu program tự reset các vị trí shellcode cụ thể có thể dùng lệnh `jmp ...` để bypass 
 # Ret2libc :
 
 - Nên thêm p64(ret) trước mỗi khi gọi hàm thuộc libc
